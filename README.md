@@ -375,6 +375,7 @@ _Agent skills for paper writing, refereeing, and slides are listed under Agent S
 - [ATLAS.ti](https://atlasti.com/) - Qualitative data analysis software with AI coding, document chat, and transcription, plus a free trial and student licenses.
 - [Conversations at Scale](https://github.com/friedrichgeiecke/interviews) - Geiecke and Jaravel's (LSE) platform for AI-led qualitative interviews, free for non-commercial research. ![GitHub stars](https://img.shields.io/github/stars/friedrichgeiecke/interviews?style=flat-square)
 - [EDSL](https://github.com/expectedparrot/edsl) - Open-source Python library from Expected Parrot (co-founded by economist John Horton) for surveys and experiments with LLM agents. ![GitHub stars](https://img.shields.io/github/stars/expectedparrot/edsl?style=flat-square)
+- [Knovum](https://github.com/madebyzan/knovum) - Local-first workspace that transcribes field interviews and cites each answer to its recording, page or paragraph. ![GitHub stars](https://img.shields.io/github/stars/madebyzan/knovum?style=flat-square)
 - [QualCoder](https://github.com/ccbogel/QualCoder) - Open-source qualitative coding app for text, images, audio, and video, with an AI agent that searches data and proposes codes. ![GitHub stars](https://img.shields.io/github/stars/ccbogel/QualCoder?style=flat-square)
 - [Twin-2K-500](https://huggingface.co/datasets/LLM-Digital-Twin/Twin-2K-500) - Columbia dataset of 2,058 U.S. respondents answering about 500 survey and behavioral-economics questions, for testing LLM digital twins.
 
