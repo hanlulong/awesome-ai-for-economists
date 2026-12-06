@@ -153,6 +153,7 @@ _Systems that turn a research question into a cited report, an analysis, or a dr
 - [marginaleffects](https://github.com/vincentarelbundock/marginaleffects) - Predictions, slopes, marginal means, and contrasts for 100+ model classes in R and Python, with an official agent skill. ![GitHub stars](https://img.shields.io/github/stars/vincentarelbundock/marginaleffects?style=flat-square)
 - [policytree](https://github.com/grf-labs/policytree) - R package for learning shallow-tree treatment-assignment rules via doubly robust empirical welfare maximization (Athey and Wager). ![GitHub stars](https://img.shields.io/github/stars/grf-labs/policytree?style=flat-square)
 - [pyfixest](https://github.com/py-econometrics/pyfixest) - Fast high-dimensional fixed-effects regression in Python with IV, Poisson, and modern difference-in-differences estimators. ![GitHub stars](https://img.shields.io/github/stars/py-econometrics/pyfixest?style=flat-square)
+- [scikit-uplift](https://github.com/maks-sh/scikit-uplift) - Python library for uplift modeling and evaluating treatment targeting with experimental data. ![GitHub stars](https://img.shields.io/github/stars/maks-sh/scikit-uplift?style=flat-square)
 - [xtdml](https://github.com/POLSEAN/xtdml) - Stata module for double machine learning in static panel models with fixed effects. ![GitHub stars](https://img.shields.io/github/stars/POLSEAN/xtdml?style=flat-square)
 
 ### Difference-in-Differences and Synthetic Control
