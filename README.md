@@ -264,6 +264,7 @@ _Valid estimates and standard errors when regression variables come from LLM or 
 
 ### Economic Data Sources
 
+- [Central Bank Exchange Rates](https://www.kaggle.com/datasets/allratestoday/central-bank-exchange-rates) - Daily official exchange rates from 141 central banks and 68 tax and customs authorities, oldest from 1914, CC BY-NC.
 - [FRED API v2](https://fred.stlouisfed.org/docs/api/fred/) - Bulk retrieval of all series in any release across 800,000+ time series.
 - [FXMacroData](https://fxmacrodata.com/) - API and MCP server for macroeconomic releases, calendars, FX, commodities, and bond yields, queryable in plain English.
 - [Global Macro Database](https://www.globalmacrodata.com/) - Macroeconomic dataset, free for academic use, covering 239 countries from 1086 to 2025 with forecasts to 2031, plus MCP access. ![GitHub stars](https://img.shields.io/github/stars/KMueller-Lab/Global-Macro-Database?style=flat-square)
