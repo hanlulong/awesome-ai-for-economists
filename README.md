@@ -328,6 +328,7 @@ _Agent skills for paper writing, refereeing, and slides are listed under Agent S
 
 ### AI Adoption and Exposure Trackers
 
+- [AGI Meridian](https://auerin.com/progress/ai-vs-jobs/) - AI-versus-professional test results by occupation (law, medicine, accounting), each with its score, source and date.
 - [AI Economic Indicators](https://digitaleconomy.stanford.edu/project/indicators/) - Stanford Digital Economy Lab's monthly dashboards on AI's effects on employment, adoption, and consumer surplus.
 - [AI Index](https://hai.stanford.edu/ai-index) - Stanford HAI's annual report on AI progress, adoption, and economic effects, with downloadable public data.
 - [AIOE](https://github.com/AIOE-Data/AIOE) - Felten, Raj, and Seamans's AI occupational, industry, and geographic exposure measures (Strategic Management Journal, 2021). ![GitHub stars](https://img.shields.io/github/stars/AIOE-Data/AIOE?style=flat-square)
