@@ -264,6 +264,7 @@ _Valid estimates and standard errors when regression variables come from LLM or 
 
 ### Economic Data Sources
 
+- [Chief Index SEC CEO Benchmarks](https://chiefindex.com/research) - Open CC BY 4.0 panel of 37,784 SEC CEO tenures, 27,706 exits, and 2026 interim appointments. ![GitHub stars](https://img.shields.io/github/stars/amosWeiskopf/chiefindex-ceo-benchmarks?style=flat-square)
 - [FRED API v2](https://fred.stlouisfed.org/docs/api/fred/) - Bulk retrieval of all series in any release across 800,000+ time series.
 - [FXMacroData](https://fxmacrodata.com/) - API and MCP server for macroeconomic releases, calendars, FX, commodities, and bond yields, queryable in plain English.
 - [Global Macro Database](https://www.globalmacrodata.com/) - Macroeconomic dataset, free for academic use, covering 239 countries from 1086 to 2025 with forecasts to 2031, plus MCP access. ![GitHub stars](https://img.shields.io/github/stars/KMueller-Lab/Global-Macro-Database?style=flat-square)
