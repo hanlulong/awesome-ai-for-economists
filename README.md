@@ -339,6 +339,7 @@ _Agent skills for paper writing, refereeing, and slides are listed under Agent S
 - [Microsoft Global AI Diffusion Report](https://www.microsoft.com/en-us/corporate-responsibility/topics/ai-economy-institute/reports/global-ai-diffusion-report/) - Quarterly telemetry-based estimates of generative AI use among working-age adults in 147 economies.
 - [OpenAI Signals](https://openai.com/signals/) - OpenAI's economic research hub with quarterly downloadable data on ChatGPT adoption and use by country, age, and task.
 - [Ramp AI Index](https://ramp.com/data/ai-index) - Monthly share of U.S. businesses on Ramp paying for AI tools, by industry, size, and provider; also on FRED.
+- [Saudi Arabia AI Statistics 2026](https://saudiwe.com/data/) - Open dataset of 19 official Saudi AI indicators for policy and economic analysis. ![GitHub stars](https://img.shields.io/github/stars/saudiwe/saudi-arabia-ai-statistics-2026?style=flat-square)
 - [Working with AI](https://github.com/microsoft/working-with-ai) - Microsoft Research's occupation-level AI applicability scores from Bing Copilot conversations (NeurIPS 2026). ![GitHub stars](https://img.shields.io/github/stars/microsoft/working-with-ai?style=flat-square)
 - [Yale Budget Lab AI Tracker](https://budgetlab.yale.edu/research/tracking-impact-ai-labor-market) - Regularly updated CPS-based analysis, with data, of whether AI is shifting U.S. occupations and unemployment.
 
