@@ -7,3 +7,6 @@
 .scout_*
 _scout_*
 section_dump*.txt
+
+# Python bytecode
+__pycache__/

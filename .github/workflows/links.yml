@@ -2,6 +2,8 @@ name: Link check
 
 # Weekly and on demand only, never on pull requests: some publishers block
 # automated clients, so a failure here is a to-do item, not a merge blocker.
+# GitHub pauses scheduled workflows after 60 days without repository activity.
+# If no report or run appears, re-enable it with: gh workflow enable links.yml
 on:
   schedule:
     - cron: "17 6 * * 1" # Mondays at 06:17 UTC
@@ -18,7 +20,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -30,6 +32,7 @@ jobs:
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
           args: >-
+            --verbose
             --no-progress
             --max-concurrency 16
             --max-retries 3
@@ -45,16 +48,25 @@ jobs:
         id: repos
         run: |
           : > repo-report.md
-          grep -oE 'img\.shields\.io/github/stars/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+' README.md \
-            | cut -d/ -f4,5 | sort -u > repos.txt
+          grep -oE '(img\.shields\.io/github/stars|https://github\.com)/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+' README.md \
+            | sed -E 's#^(img\.shields\.io/github/stars|https://github\.com)/##; s#\.git$##' \
+            | grep -vE '^(features|orgs|topics)/' | sort -u > repos.txt
           while read -r repo; do
-            if ! info=$(gh api "repos/$repo" --jq '[.full_name, .archived] | @tsv' 2>/dev/null); then
-              echo "- [ ] \`$repo\`: not found (deleted, private, or misspelled)" >> repo-report.md
+            # 63072000 seconds is two years, the limit in CONTRIBUTING.md.
+            if ! info=$(gh api "repos/$repo" --jq '[.full_name, .archived, .pushed_at[:10], (.pushed_at < (now - 63072000 | todate))] | @tsv' 2>api-error.txt); then
+              reason=$(tail -n 1 api-error.txt)
+              case "$reason" in
+                *"(HTTP 404)"*) echo "- [ ] \`$repo\`: not found (deleted, private, or misspelled)" >> repo-report.md ;;
+                # Report every other error, so that a failed check never looks like a pass.
+                *) echo "- [ ] \`$repo\`: could not be checked (${reason#gh: })" >> repo-report.md ;;
+              esac
               continue
             fi
-            IFS=$'\t' read -r full archived <<< "$info"
+            IFS=$'\t' read -r full archived pushed stale <<< "$info"
             if [ "$archived" = "true" ]; then
-              echo "- [ ] \`$repo\`: archived (remove the entry)" >> repo-report.md
+              echo "- [ ] \`$repo\`: archived (link its successor if the README names one; otherwise remove the entry)" >> repo-report.md
+            elif [ "$stale" = "true" ] && ! grep -qxF "$repo" .github/scripts/update-exempt.txt; then
+              echo "- [ ] \`$repo\`: last push $pushed, over two years ago (remove the entry, or add it to \`.github/scripts/update-exempt.txt\` if it is exempt)" >> repo-report.md
             fi
             if [ "$full" != "$repo" ]; then
               echo "- [ ] \`$repo\`: now \`$full\` (update the link and badge)" >> repo-report.md
@@ -85,7 +97,7 @@ jobs:
             echo "If a flagged link works in a browser, its host is probably blocking bots: add it to \`.lycheeignore\`."
             echo
             if [ "$REPOS_FAILED" = "true" ]; then
-              echo "## Archived, moved, or missing repositories"
+              echo "## Repositories to check"
               echo
               cat repo-report.md
               echo
@@ -93,7 +105,10 @@ jobs:
             if [ "$LINKS_FAILED" = "true" ]; then
               echo "## Link check report"
               echo
-              cat lychee/report.md
+              echo "Redirects are not failures, and language and sign-in redirects are expected (DOI redirects are left out). Check that the others still land on the right page, and update the link if the page has moved."
+              echo
+              # DOI links always redirect, so leave them out of the redirect list.
+              grep -v '^\* https://doi\.org/' lychee/report.md
             fi
           } > issue.md
           if [ -n "$number" ]; then
