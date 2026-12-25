@@ -1,0 +1,89 @@
+name: Approve simple checks
+
+# Lets the Lint checks start without a maintainer when an outside pull request
+# only edits a few lines of README.md. Every other held run stays held.
+#
+# This job has a token that can approve runs, so it must never check out, run,
+# or print anything from a pull request. It uses only run IDs, commit SHAs, and
+# file metadata from the API. The token cannot merge or change files.
+#
+# "requested" is the event GitHub sends for a held run ("completed" is not sent).
+# To check every held run by hand: gh workflow run approve-simple.yml
+on:
+  workflow_run:
+    workflows: [Lint]
+    types: [requested]
+  workflow_dispatch:
+
+permissions:
+  actions: write # approve a held run
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: approve-simple
+
+jobs:
+  approve:
+    if: github.repository == 'hanlulong/awesome-ai-for-economists'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Approve held Lint runs that only edit a few lines of README.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          MAX_LINES: "4" # added plus removed lines
+          MAX_BYTES: "2000" # change in the size of README.md
+        run: |
+          # Succeeds only if commit $1 changes README.md, slightly, and nothing else.
+          # Any API error or unexpected answer counts as "not simple".
+          is_simple() {
+            local sha=$1 diff base before after now
+            diff=$(gh api "repos/$REPO/compare/main...$sha") || return 1
+            # Commits with two parents are refused: a merge can hide other changes.
+            jq -e --arg sha "$sha" --argjson max "$MAX_LINES" '
+              (.commits | length) >= 1 and (.commits | length) == .total_commits
+              and .commits[-1].sha == $sha
+              and all(.commits[]; (.parents | length) == 1)
+              and (.files | length) == 1
+              and (.files[0] | .filename == "README.md" and .status == "modified"
+                and (.patch | type) == "string" and .changes >= 1 and .changes <= $max)
+            ' <<< "$diff" > /dev/null || return 1
+            # Every other file must match main as it is now. The file list alone is not
+            # enough: its base can be an outside commit that main got through a merge.
+            base=$(jq -r .merge_base_commit.sha <<< "$diff")
+            before=$(gh api "repos/$REPO/git/trees/$base?recursive=1") || return 1
+            after=$(gh api "repos/$REPO/git/trees/$sha?recursive=1") || return 1
+            now=$(gh api "repos/$REPO/git/trees/main?recursive=1") || return 1
+            printf '%s\n%s\n%s\n' "$before" "$after" "$now" | jq -es --argjson max "$MAX_BYTES" '
+              def others: [.tree[] | select(.path != "README.md") | [.path, .mode, .type, .sha]] | sort;
+              def readme: [.tree[] | select(.path == "README.md")];
+              length == 3
+              and all(.[]; .truncated == false and (readme | length) == 1
+                and (readme[0] | .mode == "100644" and .type == "blob"))
+              and (.[2] | others) == (.[1] | others)
+              and ((.[1] | readme[0].size) - (.[0] | readme[0].size) | fabs) <= $max
+            ' > /dev/null
+          }
+
+          held=$(gh api --paginate "repos/$REPO/actions/workflows/lint.yml/runs?status=action_required&event=pull_request&per_page=100" \
+            --jq '.workflow_runs[] | select(.conclusion == "action_required" and .path == ".github/workflows/lint.yml"
+              and (.head_repository.full_name // env.REPO) != env.REPO) | "\(.id) \(.head_sha)"')
+          open=$(gh api --paginate "repos/$REPO/pulls?state=open&base=main&per_page=100" --jq '.[].head.sha')
+
+          failed=0
+          while read -r id sha; do
+            [ -n "$id" ] || continue
+            if ! grep -qxF "$sha" <<< "$open"; then
+              echo "Run $id: skipped, not the latest commit of an open pull request"
+            elif ! is_simple "$sha"; then
+              echo "Run $id: left for a maintainer"
+            elif gh api -X POST "repos/$REPO/actions/runs/$id/approve" > /dev/null; then
+              echo "Run $id: approved"
+            else
+              echo "::warning::Run $id: could not be approved, so it needs a maintainer"
+              failed=1
+            fi
+          done <<< "$held"
+          exit "$failed"
