@@ -33,7 +33,7 @@ A curated list of AI tools, agent skills, libraries, and resources for economics
 >
 > - [**AI-research-setup**][ai-research-setup] - Step-by-step guide to setting up Claude Code and Codex for economics research on macOS and Windows. ![GitHub stars](https://img.shields.io/github/stars/hanlulong/AI-research-setup?style=flat-square)
 > - [**OpenEcon Data**][openecon-data] - MCP server and web app for plain-English queries over 330,000+ indicators from FRED, World Bank, IMF, Eurostat, and more. ![GitHub stars](https://img.shields.io/github/stars/hanlulong/openecon-data?style=flat-square)
-> - [**Stata-MCP**][stata-mcp] - Runs Stata from VS Code, Cursor, Claude Code, Codex, and Copilot with real-time output, a data viewer, and graph display. ![GitHub stars](https://img.shields.io/github/stars/hanlulong/stata-mcp?style=flat-square)
+> - [**Stata-MCP**][stata-mcp] - Runs Stata from VS Code, Cursor (now Grok Build), Claude Code, Codex, and Copilot with live output, data, and graphs. ![GitHub stars](https://img.shields.io/github/stars/hanlulong/stata-mcp?style=flat-square)
 > - [**Econ Writing Skill**][econ-writing-skill] - Economics paper-writing skill synthesizing 50+ guides by Cochrane, McCloskey, Shapiro, Head, and others. ![GitHub stars](https://img.shields.io/github/stars/hanlulong/econ-writing-skill?style=flat-square)
 > - [**Econ Paper Review Skill**][econ-paper-review-skill] - Writes referee reports on economics papers with verified comments, editing notes, and a step-by-step revision plan; free for non-commercial use. ![GitHub stars](https://img.shields.io/github/stars/hanlulong/econ-paper-review-skill?style=flat-square)
 > - [**Econ Slides Skill**][econ-slides-skill] - Turns a paper into a Beamer talk with a timed speaker script, including job-market and discussant decks. ![GitHub stars](https://img.shields.io/github/stars/hanlulong/econ-slides-skill?style=flat-square)
@@ -104,7 +104,7 @@ A curated list of AI tools, agent skills, libraries, and resources for economics
 
 ## MCP Servers for Economic Data
 
-[Model Context Protocol](https://modelcontextprotocol.io/) (MCP) servers let AI assistants query economic databases directly. Connect Claude, Cursor, or other MCP-compatible tools to live data from FRED, World Bank, IMF, and more.
+[Model Context Protocol](https://modelcontextprotocol.io/) (MCP) servers let AI assistants query economic databases directly. Connect Claude, Cursor (now Grok Build), or other MCP-compatible tools to live data from FRED, World Bank, IMF, and more.
 
 - [Data Commons MCP Server](https://docs.datacommons.org/mcp/) - Official hosted Data Commons server, used with a free API key, serving Census, World Bank, BLS, and WHO statistics. ![GitHub stars](https://img.shields.io/github/stars/datacommonsorg/mixer?style=flat-square)
 - [ECB MCP Server](https://github.com/scka-de/ecb-mcp) - Community server for European Central Bank exchange rates, policy rates, yield curves, and euro-area monetary statistics; no key needed. ![GitHub stars](https://img.shields.io/github/stars/scka-de/ecb-mcp?style=flat-square)
@@ -131,7 +131,7 @@ A curated list of AI tools, agent skills, libraries, and resources for economics
 
 ## Agent Skills for Economists
 
-[Agent Skills](https://agentskills.io/) are folders that an AI agent loads when a task needs them: a `SKILL.md` file of instructions, plus optional scripts and reference files. The open format works in Claude, Claude Code, OpenAI Codex, GitHub Copilot, Cursor, and other agents.
+[Agent Skills](https://agentskills.io/) are folders that an AI agent loads when a task needs them: a `SKILL.md` file of instructions, plus optional scripts and reference files. The open format works in Claude, Claude Code, OpenAI Codex, GitHub Copilot, Cursor (now Grok Build), and other agents.
 
 - [AI Research Feedback](https://github.com/claesbackman/AI-research-feedback) - Claes Bäckman's (SAFE Frankfurt) skills for multi-agent referee reports plus pre-analysis-plan, grant, and replication-code reviews. ![GitHub stars](https://img.shields.io/github/stars/claesbackman/AI-research-feedback?style=flat-square)
 - [Awesome Journal Skills](https://github.com/brycewang-stanford/Awesome-Journal-Skills) - Per-journal skill packs for AER, QJE, the AEJs, and hundreds of other venues, from topic choice to referee response. ![GitHub stars](https://img.shields.io/github/stars/brycewang-stanford/Awesome-Journal-Skills?style=flat-square)
@@ -163,7 +163,7 @@ _AI assistants, agent connectors, LLM packages, and setup guides for Stata, R, M
 - [mcptools](https://github.com/posit-dev/mcptools) - Posit's R package letting Claude Code, Copilot, and other MCP clients call R functions you expose, optionally in live sessions. ![GitHub stars](https://img.shields.io/github/stars/posit-dev/mcptools?style=flat-square)
 - [Posit Assistant](https://assistant.posit.co/) - Posit's data-analysis agent for RStudio, Positron, and the terminal, working in live R and Python sessions with major model providers.
 - [Positron](https://positron.posit.co/) - Free Posit data science IDE for R and Python, with the Posit Assistant agent built in. ![GitHub stars](https://img.shields.io/github/stars/posit-dev/positron?style=flat-square)
-- [**Stata-MCP**](https://github.com/hanlulong/stata-mcp) - Runs Stata from VS Code, Cursor, Claude Code, Codex, and Copilot with real-time output, a data viewer, and graph display. ![GitHub stars](https://img.shields.io/github/stars/hanlulong/stata-mcp?style=flat-square)
+- [**Stata-MCP**](https://github.com/hanlulong/stata-mcp) - Runs Stata from VS Code, Cursor (now Grok Build), Claude Code, Codex, and Copilot with live output, data, and graphs. ![GitHub stars](https://img.shields.io/github/stars/hanlulong/stata-mcp?style=flat-square)
 
 ## Autonomous Research Agents
 
@@ -317,7 +317,7 @@ _Pretrained models that forecast a new series without task-specific training. Ch
 - [MindMap AI](https://mindmapai.app/) - Turns research papers, PDFs, and notes into structured visual mind maps for literature synthesis.
 - [PaperQA2](https://github.com/Future-House/paper-qa) - Python package that answers questions and writes summaries from your own collection of papers, with citations. ![GitHub stars](https://img.shields.io/github/stars/Future-House/paper-qa?style=flat-square)
 - [PapersGPT](https://github.com/papersgpt/papersgpt-for-zotero) - Zotero AI plugin for PDF chat, whole-library search, and cited deep-research reports, using cloud or local models. ![GitHub stars](https://img.shields.io/github/stars/papersgpt/papersgpt-for-zotero?style=flat-square)
-- [Zotero MCP](https://github.com/54yyyu/zotero-mcp) - Connects your Zotero library to Claude, ChatGPT, Codex, and Cursor to search, read, annotate, and cite papers. ![GitHub stars](https://img.shields.io/github/stars/54yyyu/zotero-mcp?style=flat-square)
+- [Zotero MCP](https://github.com/54yyyu/zotero-mcp) - Connects your Zotero library to Claude, ChatGPT, Codex, and Cursor (now Grok Build) to search, read, annotate, and cite papers. ![GitHub stars](https://img.shields.io/github/stars/54yyyu/zotero-mcp?style=flat-square)
 
 ## Economic Data and Analysis
 
