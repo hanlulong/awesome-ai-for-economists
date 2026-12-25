@@ -169,6 +169,7 @@ _AI assistants, agent connectors, LLM packages, and setup guides for Stata, R, M
 
 _Systems that turn a research question into a cited report, an analysis, or a draft paper._
 
+- [Agon](https://github.com/AutoResearch-Factory/Agon) - Open-source Claude Code plugin for autonomous research across 10+ fields using reusable generation-review loops with 18 roles. ![GitHub stars](https://img.shields.io/github/stars/AutoResearch-Factory/Agon?style=flat-square)
 - [DeerFlow](https://github.com/bytedance/deer-flow) - ByteDance's open-source agent harness for long research and coding tasks, with subagents, memory, and sandboxed code execution. ![GitHub stars](https://img.shields.io/github/stars/bytedance/deer-flow?style=flat-square)
 - [**Econ Auto Research**](https://github.com/hanlulong/econ-auto-research) - Vision-stage plan (no code yet) for an economist-directed AI pipeline from research question to working paper, with adversarial self-refereeing. ![GitHub stars](https://img.shields.io/github/stars/hanlulong/econ-auto-research?style=flat-square)
 - [GPT Researcher](https://github.com/assafelovic/gpt-researcher) - Autonomous deep research agent producing cited reports from web sources. ![GitHub stars](https://img.shields.io/github/stars/assafelovic/gpt-researcher?style=flat-square)
