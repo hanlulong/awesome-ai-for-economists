@@ -1,0 +1,11 @@
+# The link check does not run on pull requests. Before merging an update to
+# lychee-action, run it by hand: gh workflow run links.yml --ref BRANCH
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

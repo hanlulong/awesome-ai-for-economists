@@ -1,0 +1,13 @@
+# Listed repositories that the weekly check does not flag for going two years
+# without a push. Add one only after confirming the exemption in CONTRIBUTING.md
+# (Maintenance): released with a peer-reviewed paper, still works, and no
+# maintained tool does the same job. Give the reason on the line above it.
+
+# Dataset paper: American Stories (NeurIPS 2023, Datasets and Benchmarks).
+dell-research-harvard/AmericanStories
+# Model paper: CentralBankRoBERTa (Journal of Finance and Data Science, 2023).
+Moritz-Pfeifer/CentralBankRoBERTa
+# Replication code: EconAgent (ACL 2024).
+tsinghua-fib-lab/ACL24-EconAgent
+# Model and dataset paper: EconBERTa (Findings of EMNLP 2023).
+worldbank/econberta-econie
